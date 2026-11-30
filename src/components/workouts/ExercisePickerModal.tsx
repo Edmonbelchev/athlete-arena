@@ -3,7 +3,7 @@ import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-nati
 
 import { ExerciseBrowseSection } from '@/components/challenges/ExerciseBrowseSection';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
-import { EXERCISE_TYPES, type ExerciseType } from '@/constants/challenges';
+import { isExerciseSelectable, SELECTABLE_EXERCISE_TYPES, type ExerciseType } from '@/constants/challenges';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -34,8 +34,8 @@ export function ExercisePickerModal(props: ExercisePickerModalProps) {
   const availableExercises = useMemo(
     () =>
       allowedExerciseTypes && allowedExerciseTypes.length > 0
-        ? allowedExerciseTypes
-        : EXERCISE_TYPES,
+        ? allowedExerciseTypes.filter(isExerciseSelectable)
+        : SELECTABLE_EXERCISE_TYPES,
     [allowedExerciseTypes],
   );
 
