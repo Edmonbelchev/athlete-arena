@@ -7,7 +7,13 @@ import { HeadToHead, PARTICIPANT_STATUS, type HeadToHeadPlayer } from '@/compone
 import { RewardTiles } from '@/components/rewards/RewardTiles';
 import { AppIcon } from '@/components/ui/AppIcon';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
-import { formatExerciseLabel } from '@/constants/challenges';
+import {
+  formatExerciseAmount,
+  formatExerciseCount,
+  formatExerciseLabel,
+  formatHoldSeconds,
+  isHoldExercise,
+} from '@/constants/challenges';
 import { formatWorkoutTimeLimit, getCustomWorkoutTypeLabel, isRepOnlyAmrapScore } from '@/constants/customWorkouts';
 import { getDailyMissionQuestMeta } from '@/constants/dailyMissionQuest';
 import { formatRaceTime } from '@/constants/friendChallenges';
@@ -225,10 +231,11 @@ function getPlayer(entry: ChallengeHistoryEntry, side: 'mine' | 'theirs', isWinn
   }
 
   const reps = mine ? entry.completedReps : entry.opponentCompletedReps;
+  const isHold = isHoldExercise(entry.exerciseType);
   return {
     ...base,
-    score: reps !== null && (finished || reps > 0) ? String(reps) : '—',
-    caption: `of ${entry.targetReps} reps`,
+    score: reps !== null && (finished || reps > 0) ? formatExerciseCount(entry.exerciseType, reps) : '—',
+    caption: isHold ? `of ${formatHoldSeconds(entry.targetReps)} held` : `of ${entry.targetReps} reps`,
     detail: finished && raceSeconds !== null ? formatRaceTime(raceSeconds) : null,
   };
 }
@@ -369,7 +376,7 @@ function ChallengeDetail({ entry, theme }: { entry: ChallengeHistoryEntry; theme
     chips.push(formatExerciseLabel(entry.exerciseType));
   }
   if (!isWorkout && entry.targetReps > 0) {
-    chips.push(`${entry.targetReps} reps`);
+    chips.push(formatExerciseAmount(entry.exerciseType, entry.targetReps));
   }
 
   return (

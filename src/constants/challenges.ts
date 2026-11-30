@@ -30,8 +30,22 @@ export function isHoldExercise(exerciseType: ExerciseType | string | null | unde
   return exerciseType === 'plank';
 }
 
+/**
+ * Exercises kept in the DB (old workouts, challenges and history still show them) but no longer
+ * offered anywhere in the app: workouts, friend challenges and daily quest swaps.
+ */
+export const HIDDEN_EXERCISE_TYPES: readonly ExerciseType[] = ['sit_ups'];
+
+export function isExerciseSelectable(exerciseType: ExerciseType): boolean {
+  return !HIDDEN_EXERCISE_TYPES.includes(exerciseType);
+}
+
+/** Exercises users can pick for workouts and challenges. */
+export const SELECTABLE_EXERCISE_TYPES: readonly ExerciseType[] =
+  EXERCISE_TYPES.filter(isExerciseSelectable);
+
 /** Exercises offered as daily quests (holds are challenge / workout only). */
-export const DAILY_QUEST_EXERCISE_TYPES: readonly ExerciseType[] = EXERCISE_TYPES.filter(
+export const DAILY_QUEST_EXERCISE_TYPES: readonly ExerciseType[] = SELECTABLE_EXERCISE_TYPES.filter(
   (exerciseType) => !isHoldExercise(exerciseType),
 );
 

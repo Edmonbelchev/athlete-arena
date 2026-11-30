@@ -13,7 +13,12 @@ import {
 import { WorkoutCircuitPreview } from '@/components/workouts/WorkoutCircuitPreview';
 import { EmoteDisplay } from '@/components/shop/EmoteDisplay';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
-import { formatExerciseLabel, formatHoldSeconds, isHoldExercise } from '@/constants/challenges';
+import {
+  formatExerciseAmount,
+  formatExerciseLabel,
+  formatHoldSeconds,
+  isHoldExercise,
+} from '@/constants/challenges';
 import { getCustomWorkoutSessionPath, getCustomWorkoutTypeLabel, isRepOnlyAmrapScore } from '@/constants/customWorkouts';
 import { getFriendChallengeCoinReward } from '@/constants/coins';
 import {
@@ -158,7 +163,11 @@ function getChallengeInfoChips(challenge: FriendChallenge): string[] {
       : [exerciseLabel, `Max reps in ${formatChallengeDuration(challenge.timeLimitSeconds ?? 0)}`, 'Most reps wins'];
   }
 
-  return [exerciseLabel, `${challenge.targetReps} reps`, formatRaceTimeLimit(challenge.timeLimitSeconds)];
+  return [
+    exerciseLabel,
+    formatExerciseAmount(challenge.exerciseType, challenge.targetReps),
+    formatRaceTimeLimit(challenge.timeLimitSeconds),
+  ];
 }
 
 /** Big result for the finish screen plus each side's score card. */
@@ -228,7 +237,9 @@ function getFriendResultScores(
       ...base,
       score: finished && time !== null ? formatRaceTime(time) : '—',
       caption: 'race time',
-      detail: `${reps} / ${challenge.targetReps} reps`,
+      detail: isHoldExercise(challenge.exerciseType)
+        ? `${formatHoldSeconds(reps)} / ${formatHoldSeconds(challenge.targetReps)} held`
+        : `${reps} / ${challenge.targetReps} reps`,
     };
   };
 

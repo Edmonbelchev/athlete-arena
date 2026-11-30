@@ -19,7 +19,7 @@ import { AuthTextInput } from '@/components/ui/AuthTextInput';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import {
   EXERCISE_LABELS,
-  EXERCISE_TYPES,
+  SELECTABLE_EXERCISE_TYPES,
   isHoldExercise,
   type ExerciseType,
 } from '@/constants/challenges';
@@ -184,7 +184,7 @@ export function CreateWorkoutModal({
   const isForTime = workoutType === 'for_time';
   // Holds (plank) don't fit an EMOM's "reps every minute", so they can't be picked there.
   const pickableExerciseTypes = useMemo(
-    () => (workoutType === 'emom' ? EXERCISE_TYPES.filter((exerciseType) => !isHoldExercise(exerciseType)) : undefined),
+    () => (workoutType === 'emom' ? SELECTABLE_EXERCISE_TYPES.filter((exerciseType) => !isHoldExercise(exerciseType)) : undefined),
     [workoutType],
   );
   const isBusy = isSaving || isSharing || isLoadingTemplate;
