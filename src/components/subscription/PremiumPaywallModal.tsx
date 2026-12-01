@@ -12,6 +12,7 @@ import {
 import RevenueCatUI from 'react-native-purchases-ui';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { LegalLinksFooter } from '@/components/legal/LegalLinks';
 import { AppIcon } from '@/components/ui/AppIcon';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
@@ -146,6 +147,19 @@ export function PremiumPaywallContent({
               )}
             </Pressable>
           ) : null}
+
+          {canPurchase ? (
+            <Text style={[styles.subscriptionTerms, { color: theme.textSecondary }]}>
+              Premium is an auto-renewing subscription, billed for the plan and price shown on the next
+              screen. Payment is charged to your{' '}
+              {Platform.OS === 'ios' ? 'Apple ID' : 'Google Play'} account when you confirm the purchase. The
+              subscription renews automatically unless it is cancelled at least 24 hours before the end of the
+              current period. You can manage or cancel it anytime in your{' '}
+              {Platform.OS === 'ios' ? 'App Store' : 'Google Play'} account settings.
+            </Text>
+          ) : null}
+
+          <LegalLinksFooter />
         </ScrollView>
       </SafeAreaView>
     );
@@ -285,6 +299,12 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
     fontWeight: '600',
+    textAlign: 'center',
+  },
+  subscriptionTerms: {
+    fontSize: 12,
+    lineHeight: 17,
+    fontWeight: '500',
     textAlign: 'center',
   },
   restoreButton: {
